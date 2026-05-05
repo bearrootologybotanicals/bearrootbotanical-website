@@ -1,13 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Bearrootology Botanicals</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #f5efe3;
+      color: #2b241d;
+    }
+
+    header {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1448375240586-882707db888b') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    .overlay {
+      background: rgba(0,0,0,0.6);
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 60px;
+      margin: 0;
+    }
+
+    .tagline {
+      font-size: 24px;
+      margin-top: 20px;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background: #1b2a1f;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+  </style>
 </head>
+
 <body>
-  <h1>Bearrootology Botanicals</h1>
-  <p>High alpine oshá root — Secret of the Forest rituals for the skin.</p>
-  <p>Rooted in the forest, revealed in the skin.</p>
+
+<header>
+  <div class="overlay">
+    <h1>Bearrootology Botanicals</h1>
+    <p class="tagline">High alpine oshá root — Secret of the Forest rituals for the skin.</p>
+  </div>
+</header>
+
+<section>
+  <h2>Rooted in the forest, revealed in the skin</h2>
+  <p>
+    Steam-activated botanical rituals crafted from rare high-elevation oshá root,
+    roses, and alpine botanicals designed to awaken the senses and elevate the skin.
+  </p>
+</section>
+
+<section>
+  <h2>The Ritual Collection</h2>
+  <div class="products">
+    <div class="card">
+      <h3>Oshá’s Secret of the Forest</h3>
+      <p>Reviving botanical scrub infused with matcha and oshá root.</p>
+    </div>
+    <div class="card">
+      <h3>Oshá’s Breath</h3>
+      <p>Clarifying eucalyptus ritual designed for breath and clarity.</p>
+    </div>
+    <div class="card">
+      <h3>Root & Rose</h3>
+      <p>Balancing rose-infused scrub for softness and glow.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The Ritual</h2>
+  <p>
+    Apply to damp skin. As steam releases the aromatic botanicals,
+    the polish transforms into an exfoliating scrub, finishing with a conditioned glow.
+  </p>
+</section>
+
+<footer>
+  <p>Bearrootology Botanicals</p>
+  <p>© 2026 All rights reserved</p>
+</footer>
+
 </body>
 </html>
-
