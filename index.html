@@ -13,100 +13,240 @@
       color: #2b241d;
     }
 
+    nav {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      padding: 24px 0;
+      text-align: center;
+      z-index: 10;
+      background: rgba(27, 42, 31, 0.35);
+      backdrop-filter: blur(6px);
+    }
+
+    nav a {
+      color: white;
+      margin: 0 18px;
+      text-decoration: none;
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
     header {
-      height: 100vh;
-      background: url('https://images.unsplash.com/photo-1448375240586-882707db888b') center/cover;
+      min-height: 100vh;
+      background: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.35)),
+        url("images/hero-banner.png") center/cover no-repeat;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       color: white;
+      padding: 20px;
     }
 
-    .overlay {
-      background: rgba(0,0,0,0.6);
-      padding: 40px;
+    .hero-content {
+      max-width: 900px;
+    }
+
+    .brand {
+      font-size: 20px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
     }
 
     h1 {
-      font-size: 60px;
+      font-size: clamp(70px, 12vw, 150px);
+      letter-spacing: 12px;
       margin: 0;
+      line-height: .9;
+    }
+
+    .script {
+      font-size: clamp(36px, 6vw, 70px);
+      font-style: italic;
+      margin: 10px 0 25px;
     }
 
     .tagline {
-      font-size: 24px;
-      margin-top: 20px;
+      font-size: 18px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 35px;
+    }
+
+    .subline {
+      font-size: 19px;
+      margin-bottom: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 28px;
+      margin: 8px;
+      border: 1px solid white;
+      color: white;
+      text-decoration: none;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 13px;
+      border-radius: 30px;
+    }
+
+    .button.filled {
+      background: white;
+      color: #1b2a1f;
     }
 
     section {
-      padding: 60px 20px;
-      max-width: 1000px;
+      padding: 80px 22px;
+      max-width: 1050px;
       margin: auto;
       text-align: center;
     }
 
+    h2 {
+      font-size: 42px;
+      margin-bottom: 25px;
+      color: #1b2a1f;
+    }
+
+    p {
+      font-size: 19px;
+      line-height: 1.8;
+    }
+
+    .intro {
+      max-width: 800px;
+    }
+
+    .cream {
+      background: #fffaf0;
+      max-width: none;
+    }
+
     .products {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 40px auto 0;
     }
 
     .card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 15px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      background: white;
+      padding: 35px 28px;
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.09);
+      text-align: left;
+    }
+
+    .card h3 {
+      font-size: 26px;
+      color: #1b2a1f;
+      margin-top: 0;
+    }
+
+    .ritual {
+      background: #1b2a1f;
+      color: white;
+      max-width: none;
+    }
+
+    .ritual h2 {
+      color: white;
+    }
+
+    .ritual-words {
+      font-size: 34px;
+      font-style: italic;
+      letter-spacing: 1px;
     }
 
     footer {
-      background: #1b2a1f;
+      background: #111a14;
       color: white;
       text-align: center;
-      padding: 30px;
+      padding: 35px;
+    }
+
+    @media (max-width: 700px) {
+      nav a {
+        margin: 0 7px;
+        font-size: 12px;
+      }
+
+      .tagline {
+        letter-spacing: 3px;
+      }
     }
   </style>
 </head>
 
 <body>
 
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="harvest-story.html">Harvest Story</a>
+</nav>
+
 <header>
-  <div class="overlay">
-    <h1>Bearrootology Botanicals</h1>
-    <p class="tagline">High alpine oshá root — Secret of the Forest rituals for the skin.</p>
+ <div class="hero-content">
+  <div class="hero-buttons">
+    <a href="#collection">Shop Collection</a>
+    <a href="about.html">Our Story</a>
+  </div>
+</div>
+
+    <a href="#collection" class="button filled">Shop Collection</a>
+    <a href="harvest-story.html" class="button">Our Story</a>
   </div>
 </header>
 
-<section>
-  <h2>Rooted in the forest, revealed in the skin</h2>
+<section class="intro">
+  <h2>From Mountain to Ritual</h2>
+
   <p>
-    Steam-activated botanical rituals crafted from rare high-elevation oshá root,
-    roses, and alpine botanicals designed to awaken the senses and elevate the skin.
+    Bearrootology Botanicals was born in the high elevations of the Southwestern Colorado Rockies through years spent learning, harvesting, and respecting one remarkable plant: oshá root.
+  </p>
+
+  <p>
+    What began as curiosity became wonderment. What became wonderment became stewardship. Every product is inspired by the mountains, crafted in small batches, and designed to bring breath, ritual, and connection into everyday life.
   </p>
 </section>
 
-<section>
-  <h2>The Ritual Collection</h2>
+<section class="cream" id="collection">
+  <h2 id="collection">The Ritual Collection</h2>
+
   <div class="products">
     <div class="card">
-      <h3>Oshá’s Secret of the Forest</h3>
-      <p>Reviving botanical scrub infused with matcha and oshá root.</p>
+      <h3>Root & Rose</h3>
+      <p>A balancing rose-infused hybrid scrub made with sugar, salt, oshá root, rose botanicals, and nourishing oils. Soft, grounding, and radiant — this is where the root meets the rose.</p>
     </div>
+
     <div class="card">
       <h3>Oshá’s Breath</h3>
-      <p>Clarifying eucalyptus ritual designed for breath and clarity.</p>
+      <p>A clarifying steam-activated body scrub crafted with oshá root and refreshing eucalyptus. Made to awaken the senses, polish the skin, and bring the feeling of mountain air into your shower.</p>
     </div>
+
     <div class="card">
-      <h3>Root & Rose</h3>
-      <p>Balancing rose-infused scrub for softness and glow.</p>
+      <h3>Oshá’s Secret</h3>
+      <p>A reviving all-over body polish with oshá root, peppermint, matcha, sugar, and salt. Cool, mysterious, and forest-born — the secret is in the ritual.</p>
     </div>
   </div>
 </section>
 
-<section>
+<section class="ritual">
   <h2>The Ritual</h2>
+
+  <p class="ritual-words">
+    Stir. Scoop. Polish. Rinse. Glow.
+  </p>
+
   <p>
-    Apply to damp skin. As steam releases the aromatic botanicals,
-    the polish transforms into an exfoliating scrub, finishing with a conditioned glow.
+    As warm water and steam activate the oshá botanicals, each scrub transforms into a rich conditioning polish — a moment of breath, connection, and mountain-born renewal.
   </p>
 </section>
 
