@@ -6,179 +6,706 @@
   <title>Bearrootology Botanicals</title>
 
   <style>
+    :root {
+      --forest: #1b2a1f;
+      --sage: #556b2f;
+      --cream: #f5efe3;
+      --paper: #fffaf0;
+      --ink: #2b241d;
+      --stone: #8b7353;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Georgia, serif;
-      background: #f5efe3;
-      color: #2b241d;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .announcement-bar {
+      background: #d8a24a;
+      color: #1b2a1f;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
     }
 
     nav {
-      position: absolute;
+      position: sticky;
       top: 0;
       width: 100%;
-      padding: 24px 0;
+      background: rgba(27, 42, 31, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 18px 0;
+      z-index: 1000;
       text-align: center;
-      z-index: 10;
-      background: rgba(27, 42, 31, 0.35);
-      backdrop-filter: blur(6px);
     }
 
     nav a {
       color: white;
-      margin: 0 18px;
+      margin: 0 14px;
       text-decoration: none;
-      font-size: 15px;
+      font-size: 13px;
       letter-spacing: 1px;
       text-transform: uppercase;
     }
 
-    header {
+    main {
+      overflow: hidden;
+    }
+
+    section {
+      padding: 84px 24px;
+      max-width: 1120px;
+      margin: auto;
+    }
+
+    .hero-banner {
       min-height: 100vh;
-      background: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.35)),
-        url("images/hero-banner.png") center/cover no-repeat;
+      max-width: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
+      background:
+        linear-gradient(rgba(8, 12, 10, 0.45), rgba(8, 12, 10, 0.66)),
+        url("images/country where osha lies.jpg") center/cover no-repeat;
       color: white;
-      padding: 20px;
+      text-align: center;
+      padding: 30px 24px;
     }
 
     .hero-content {
-      max-width: 900px;
+      max-width: 860px;
+      background: rgba(10, 20, 14, 0.4);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 24px;
+      padding: 42px;
+      backdrop-filter: blur(6px);
     }
 
-    .brand {
-      font-size: 20px;
-      letter-spacing: 5px;
+    .eyebrow {
+      font-size: 14px;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      margin-bottom: 25px;
+      margin-bottom: 16px;
+      color: #f5efe3;
     }
 
     h1 {
-      font-size: clamp(70px, 12vw, 150px);
-      letter-spacing: 12px;
-      margin: 0;
-      line-height: .9;
+      font-size: clamp(48px, 8vw, 86px);
+      line-height: 0.95;
+      margin: 0 0 20px;
+      letter-spacing: 2px;
     }
 
-    .script {
-      font-size: clamp(36px, 6vw, 70px);
-      font-style: italic;
-      margin: 10px 0 25px;
+    .hero-text {
+      font-size: 20px;
+      max-width: 720px;
+      margin: 0 auto 28px;
     }
 
-    .tagline {
-      font-size: 18px;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      margin-bottom: 35px;
-    }
-
-    .subline {
-      font-size: 19px;
-      margin-bottom: 35px;
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
     }
 
     .button {
       display: inline-block;
-      padding: 14px 28px;
-      margin: 8px;
+      padding: 14px 24px;
       border: 1px solid white;
       color: white;
       text-decoration: none;
       letter-spacing: 2px;
       text-transform: uppercase;
       font-size: 13px;
-      border-radius: 30px;
+      border-radius: 999px;
     }
 
     .button.filled {
       background: white;
-      color: #1b2a1f;
+      color: var(--forest);
     }
 
-    section {
-      padding: 80px 22px;
-      max-width: 1050px;
-      margin: auto;
+    .section-intro {
       text-align: center;
+      max-width: 780px;
+      margin: 0 auto 32px;
     }
 
     h2 {
-      font-size: 42px;
-      margin-bottom: 25px;
-      color: #1b2a1f;
+      font-size: 36px;
+      margin-bottom: 14px;
+      color: var(--forest);
+    }
+
+    h3 {
+      font-size: 24px;
+      margin-top: 0;
+      color: var(--forest);
     }
 
     p {
-      font-size: 19px;
+      font-size: 18px;
       line-height: 1.8;
     }
 
-    .intro {
-      max-width: 800px;
-    }
-
     .cream {
-      background: #fffaf0;
+      background: var(--paper);
       max-width: none;
+      padding: 84px 24px;
     }
 
-    .products {
+    .wellness-section {
+      background: linear-gradient(135deg, rgba(255,248,239,0.96), rgba(234,219,193,0.96));
+      max-width: none;
+      padding: 84px 24px;
+      border-top: 1px solid rgba(27,42,31,0.06);
+      border-bottom: 1px solid rgba(27,42,31,0.06);
+    }
+
+    .guidance-section {
+      background: linear-gradient(135deg, rgba(244,234,220,0.95), rgba(255,250,240,0.98));
+      max-width: none;
+      padding: 84px 24px;
+    }
+
+    .story-section {
+      background: linear-gradient(135deg, #221812 0%, #3d2b1f 45%, #6a4b33 100%);
+      color: #f6ebdd;
+      max-width: none;
+      padding: 84px 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .story-section .section-intro h2,
+    .story-section .section-intro p,
+    .story-section h3 {
+      color: #f6ebdd;
+    }
+
+    .story-section .section-intro p {
+      color: #e6d2bd;
+    }
+
+    .story-shell {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+      margin-top: 28px;
+    }
+
+    .story-spotlight,
+    .story-card {
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.16);
+    }
+
+    .story-spotlight {
+      background: rgba(255,245,232,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(3px);
+    }
+
+    .story-kicker {
+      margin: 0 0 10px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e9c690;
+    }
+
+    .story-spotlight h3 {
+      font-size: 30px;
+      margin-bottom: 14px;
+      line-height: 1.2;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      letter-spacing: 0.03em;
+    }
+
+    .story-card {
+      background: rgba(255,248,239,0.95);
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .story-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-card .meta {
+      margin: 0 0 8px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--stone);
+      font-weight: 700;
+    }
+
+    .story-card h3 {
+      font-size: 22px;
+      color: var(--forest);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .story-card p {
+      margin: 0;
+      font-size: 16px;
+      color: #433327;
+    }
+
+    .story-lower {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 28px;
-      max-width: 1100px;
-      margin: 40px auto 0;
+      gap: 18px;
+      margin-top: 18px;
     }
 
-    .card {
+    .story-quote {
+      background: linear-gradient(135deg, rgba(255,248,239,0.97), rgba(242,225,197,0.97));
+    }
+
+    .story-quote blockquote {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: 20px;
+      color: var(--forest);
+    }
+
+    .quote-attribution {
+      margin-top: 12px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--stone);
+    }
+
+    .promise-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .promise-list li {
+      font-size: 16px;
+      color: #433327;
+    }
+
+    .grid,
+    .guide-grid,
+    .ritual-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .wellness-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .wellness-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wellness-subsection {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(27,42,31,0.12);
+    }
+
+    .wellness-subsection h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--forest);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .wellness-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      color: #433327;
+    }
+
+    .wellness-recipe-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      margin-top: 8px;
+    }
+
+    .wellness-recipe-card {
+      background: rgba(255,248,239,0.8);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid rgba(27,42,31,0.08);
+    }
+
+    .wellness-recipe-card h5 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--forest);
+    }
+
+    .wellness-recipe-card p {
+      margin: 0;
+      font-size: 14px;
+      color: #433327;
+    }
+
+    .wellness-note {
+      margin-top: 8px;
+      font-size: 15px;
+      color: #433327;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 14px;
+      border: 1px solid rgba(27,42,31,0.08);
+    }
+
+    .card,
+    .ritual-card {
       background: white;
-      padding: 35px 28px;
+      padding: 30px 24px;
       border-radius: 22px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.09);
+      box-shadow: 0 16px 38px rgba(0,0,0,0.08);
       text-align: left;
     }
 
-    .card h3 {
-      font-size: 26px;
-      color: #1b2a1f;
-      margin-top: 0;
-    }
-
-    .ritual {
-      background: #1b2a1f;
-      color: white;
-      max-width: none;
-    }
-
-    .ritual h2 {
+    .ritual-card.featured {
+      background: linear-gradient(135deg, rgba(27,42,31,0.96), rgba(85,107,47,0.95));
       color: white;
     }
 
-    .ritual-words {
-      font-size: 34px;
-      font-style: italic;
+    .ritual-card.featured h3,
+    .ritual-card.featured .pill {
+      color: white;
+    }
+
+    .pill {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--sage);
+    }
+
+    .ritual-categories {
+      display: grid;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .ritual-category {
+      background: linear-gradient(135deg, rgba(255,248,239,0.96), rgba(239,226,204,0.96));
+      border: 1px solid rgba(27,42,31,0.08);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 16px 38px rgba(0,0,0,0.06);
+    }
+
+    .ritual-category h3 {
+      margin: 0 0 16px;
+      font-size: 20px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .ritual-product-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .ritual-dropdown {
+      margin-top: 12px;
+      background: rgba(255,255,255,0.86);
+      border-radius: 16px;
+      padding: 0 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+    }
+
+    .ritual-dropdown summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 14px 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--forest);
+      text-transform: uppercase;
       letter-spacing: 1px;
+    }
+
+    .ritual-dropdown summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .ritual-dropdown .dropdown-list {
+      display: grid;
+      gap: 12px;
+      padding: 0 0 14px;
+    }
+
+    .dropdown-item {
+      border-top: 1px solid rgba(27,42,31,0.08);
+      padding-top: 12px;
+    }
+
+    .dropdown-item h5 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      color: var(--forest);
+    }
+
+    .dropdown-item p {
+      margin: 0;
+      font-size: 14px;
+      color: #433327;
+    }
+
+    .ritual-product-card {
+      background: rgba(255,255,255,0.94);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+      min-height: 220px;
+    }
+
+    .ritual-product-card.featured {
+      background: linear-gradient(135deg, rgba(27,42,31,0.96), rgba(85,107,47,0.95));
+      color: white;
+    }
+
+    .ritual-product-card.featured h4,
+    .ritual-product-card.featured .product-label,
+    .ritual-product-card.featured .product-action {
+      color: white;
+    }
+
+    .product-label {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--stone);
+      font-weight: 700;
+    }
+
+    .ritual-product-card h4 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--forest);
+    }
+
+    .ritual-product-card p {
+      margin: 0;
+      font-size: 15px;
+      color: #433327;
+    }
+
+    .ritual-product-card ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+      color: #433327;
+    }
+
+    .ritual-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .product-action {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 11px;
+      background: var(--forest);
+      color: white;
+    }
+
+    .product-action.secondary {
+      background: transparent;
+      color: var(--forest);
+      border: 1px solid rgba(27,42,31,0.2);
+    }
+
+    .ritual-product-card.featured .product-action.secondary {
+      color: white;
+      border-color: rgba(255,255,255,0.32);
+    }
+
+    blockquote {
+      max-width: 780px;
+      margin: 28px auto 0;
+      padding: 24px 28px;
+      border-left: 4px solid var(--sage);
+      font-size: 22px;
+      font-style: italic;
+      background: rgba(255,255,255,0.6);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .recipe-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 28px;
+    }
+
+    .recipe-card {
+      background: white;
+      padding: 24px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+    }
+
+    .recipe-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .faq-list {
+      margin-top: 28px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 16px;
+      padding: 0 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--forest);
+      padding: 16px 0;
+      list-style: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item p {
+      margin: 0 0 16px;
+      font-size: 16px;
+    }
+
+    .newsletter {
+      margin-top: 32px;
+      background: var(--forest);
+      color: white;
+      padding: 30px;
+      border-radius: 22px;
+      text-align: center;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .newsletter-form input {
+      min-width: 260px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 999px;
+      font: inherit;
+    }
+
+    .newsletter-form button {
+      border: none;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: white;
+      color: var(--forest);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font: inherit;
+      cursor: pointer;
     }
 
     footer {
       background: #111a14;
       color: white;
       text-align: center;
-      padding: 35px;
+      padding: 35px 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 18px;
+      margin-top: 16px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
     }
 
     @media (max-width: 700px) {
       nav a {
         margin: 0 7px;
-        font-size: 12px;
+        font-size: 11px;
       }
 
-      .tagline {
-        letter-spacing: 3px;
+      .hero-content {
+        padding: 30px 20px;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .newsletter-form input {
+        width: 100%;
       }
     }
   </style>
@@ -186,72 +713,379 @@
 
 <body>
 
+<div class="announcement-bar">FREE SHIPPING ON ORDERS $100+</div>
+
 <nav>
   <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="harvest-story.html">Harvest Story</a>
+  <a href="index.html#skin-rituals">Skin Rituals</a>
+  <a href="index.html#wellness">Wellness Rituals</a>
+  <a href="index.html#guidance">Guided Rituals</a>
+  <a href="index.html#guidance">Journal</a>
+  <a href="about.html">Our Story</a>
+  <a href="#">Coming Soon</a>
+  <a href="index.html#faq">FAQ</a>
+  <a href="mailto:hello@bearrootologybotanicals.com">Contact</a>
+  <a href="index.html#skin-rituals">Shop</a>
 </nav>
 
-<header>
- <div class="hero-content">
-  <div class="hero-buttons">
-    <a href="#collection">Shop Collection</a>
-    <a href="about.html">Our Story</a>
-  </div>
-</div>
+<main>
+  <section class="hero-banner" id="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Exfoliation Rooted in Rocky Mountain Oshá</p>
+      <h1>Rooted in the Rockies.<br>Revealed in the Skin.</h1>
+      <p class="hero-text">A botanical ritual house for exfoliation, wellness, and grounded connection inspired by the mountains.</p>
+      <div class="hero-actions">
+        <a class="button filled" href="#skin-rituals">Shop Skin Rituals</a>
+        <a class="button" href="#wellness">Explore Wellness</a>
+      </div>
+    </div>
+  </section>
 
-    <a href="#collection" class="button filled">Shop Collection</a>
-    <a href="harvest-story.html" class="button">Our Story</a>
-  </div>
-</header>
-
-<section class="intro">
-  <h2>From Mountain to Ritual</h2>
-
-  <p>
-    Bearrootology Botanicals was born in the high elevations of the Southwestern Colorado Rockies through years spent learning, harvesting, and respecting one remarkable plant: oshá root.
-  </p>
-
-  <p>
-    What began as curiosity became wonderment. What became wonderment became stewardship. Every product is inspired by the mountains, crafted in small batches, and designed to bring breath, ritual, and connection into everyday life.
-  </p>
-</section>
-
-<section class="cream" id="collection">
-  <h2 id="collection">The Ritual Collection</h2>
-
-  <div class="products">
-    <div class="card">
-      <h3>Root & Rose</h3>
-      <p>A balancing rose-infused hybrid scrub made with sugar, salt, oshá root, rose botanicals, and nourishing oils. Soft, grounding, and radiant — this is where the root meets the rose.</p>
+  <section id="discovery">
+    <div class="section-intro">
+      <h2>Hidden in the Root. Revealed in the Skin.</h2>
+      <p>Oshá is more than a botanical ingredient. It is a living story of place, patience, and the slow reveal of what happens when exfoliation becomes ritual.</p>
     </div>
 
-    <div class="card">
-      <h3>Oshá’s Breath</h3>
-      <p>A clarifying steam-activated body scrub crafted with oshá root and refreshing eucalyptus. Made to awaken the senses, polish the skin, and bring the feeling of mountain air into your shower.</p>
+    <div class="grid">
+      <article class="card">
+        <h3>Mountain Source</h3>
+        <p>Each formulation begins with the quiet strength of Rocky Mountain oshá, gathered with care and respect for the landscape.</p>
+      </article>
+      <article class="card">
+        <h3>Botanical Polish</h3>
+        <p>Natural exfoliation meets nourishing oils and mountain botanicals to create a sensory experience that feels both cleansing and restorative.</p>
+      </article>
+      <article class="card">
+        <h3>Ritual Texture</h3>
+        <p>Every scrub is crafted to transform the everyday shower into a moment of breath, glow, and connection.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cream" id="skin-rituals">
+    <div class="section-intro">
+      <h2>Skin Rituals</h2>
+      <p>Choose your ritual path and step into a more intentional experience of skin, scent, and softness.</p>
     </div>
 
-    <div class="card">
-      <h3>Oshá’s Secret</h3>
-      <p>A reviving all-over body polish with oshá root, peppermint, matcha, sugar, and salt. Cool, mysterious, and forest-born — the secret is in the ritual.</p>
+    <div class="ritual-categories">
+      <div class="ritual-category">
+        <h3>Face</h3>
+        <div class="ritual-product-grid">
+          <article class="ritual-product-card featured">
+            <p class="product-label">Featured First</p>
+            <h4>Illumisphere</h4>
+            <p>A luminous exfoliating ritual for the face, designed to reveal softness, clarity, and a brightening glow with every use.</p>
+            <div class="ritual-actions">
+              <a class="product-action" href="#">Shop</a>
+              <a class="product-action secondary" href="#">Ritual Guide</a>
+            </div>
+          </article>
+          <article class="ritual-product-card">
+            <p class="product-label">Facial Mists</p>
+            <details class="ritual-dropdown">
+              <summary>Facial Mists</summary>
+              <div class="dropdown-list">
+                <div class="dropdown-item">
+                  <h5>Balancing Facial Mist</h5>
+                  <p>A cooling botanical mist for midday reset and polished skin comfort.</p>
+                </div>
+                <div class="dropdown-item">
+                  <h5>Clarifying Facial Mist</h5>
+                  <p>A freshening mist created to sharpen the senses and support a radiant complexion.</p>
+                </div>
+                <div class="dropdown-item">
+                  <h5>Rejuvenating Facial Mist</h5>
+                  <p>A restorative mist for waking the spirit and softening the skin with gentle botanicals.</p>
+                </div>
+              </div>
+            </details>
+          </article>
+          <article class="ritual-product-card">
+            <p class="product-label">Face Micropolishes</p>
+            <details class="ritual-dropdown">
+              <summary>Face Micropolishes</summary>
+              <div class="dropdown-list">
+                <div class="dropdown-item">
+                  <h5>Secret of the Forest Matcha</h5>
+                  <p>A tender polish with matcha and oshá for a fresh, forested finish that feels both polished and calm.</p>
+                </div>
+                <div class="dropdown-item">
+                  <h5>Oshá's Rose</h5>
+                  <p>A soft rose-infused polish that balances glow and comfort, revealing skin with floral quietude.</p>
+                </div>
+                <div class="dropdown-item">
+                  <h5>Helichrysum Oshá Polish</h5>
+                  <p>A luminous, herbaceous polish that brings a velvety finish to the skin with a grounding botanical edge.</p>
+                </div>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+
+      <div class="ritual-category">
+        <h3>Body</h3>
+        <div class="ritual-product-grid">
+          <article class="ritual-product-card">
+            <p class="product-label">Body Polishes & Scrubs</p>
+            <h4>Oshá's Breath</h4>
+            <p>A hybrid sugar and salt scrub with eucalyptus and oshá that awakens the senses while polishing the skin.</p>
+            <div class="ritual-actions">
+              <a class="product-action" href="#">Shop</a>
+              <a class="product-action secondary" href="#">Ritual Guide</a>
+            </div>
+          </article>
+          <article class="ritual-product-card">
+            <p class="product-label">Body Polishes & Scrubs</p>
+            <h4>Oshá Secret Body Hybrid Polish</h4>
+            <p>Crafted with peppermint, tea tree, matcha and oshá for a cooling, invigorating body ritual.</p>
+            <div class="ritual-actions">
+              <a class="product-action" href="#">Shop</a>
+              <a class="product-action secondary" href="#">Ritual Guide</a>
+            </div>
+          </article>
+          <article class="ritual-product-card">
+            <p class="product-label">Body Polishes & Scrubs</p>
+            <h4>Oshá's Rose</h4>
+            <p>A rose-kissed polish that softens the body ritual with warmth, fragrance, and a silky finish.</p>
+            <div class="ritual-actions">
+              <a class="product-action" href="#">Shop</a>
+              <a class="product-action secondary" href="#">Ritual Guide</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="ritual-category">
+        <h3>Bath</h3>
+        <div class="ritual-product-grid">
+          <article class="ritual-product-card">
+            <p class="product-label">Bath Tea</p>
+            <h4>Bearroot Breath Bath Tea</h4>
+            <p>A botanical bath tea that turns the soak into a meditative, fragrant pause with mountain-rooted calm.</p>
+            <div class="ritual-actions">
+              <a class="product-action" href="#">Shop</a>
+              <a class="product-action secondary" href="#">Ritual Guide</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="ritual-category">
+        <h3>Ritual Tools</h3>
+        <div class="ritual-product-grid">
+          <article class="ritual-product-card">
+            <p class="product-label">Extraction System</p>
+            <h4>Oshá Extract-Infused Polishing Cloths</h4>
+            <p>A botanical exfoliation cloth designed for natural blackhead and sebum extraction, bringing a more tactile ritual to skincare.</p>
+            <div class="ritual-actions">
+              <a class="product-action" href="#">Shop</a>
+              <a class="product-action secondary" href="#">Ritual Guide</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="ritual-category">
+        <h3>Coming Soon</h3>
+        <div class="ritual-product-grid">
+          <article class="ritual-product-card">
+            <p class="product-label">Resurfacing Mask</p>
+            <h4>Oshá Manuka & Matcha Mask</h4>
+            <p>A richly textural resurfacing mask crafted to bring a more sculpted, luminous finish to the skin.</p>
+          </article>
+          <article class="ritual-product-card">
+            <p class="product-label">Tactile Face & Body Paste</p>
+            <h4>Oshá Face Nature's Exfoliation Paste</h4>
+            <p>A tactile face and body paste designed for natural polishing, comfort, and ritual depth.</p>
+          </article>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="ritual">
-  <h2>The Ritual</h2>
+  <section class="wellness-section" id="wellness">
+    <div class="section-intro">
+      <h2>Wellness Rituals</h2>
+      <p>Beyond skin, oshá extends into grounded wellness practices rooted in reverence and everyday care.</p>
+    </div>
 
-  <p class="ritual-words">
-    Stir. Scoop. Polish. Rinse. Glow.
-  </p>
+    <div class="wellness-grid">
+      <article class="card wellness-card">
+        <h3>Whole Oshá Root</h3>
+        <p>A full-root experience that honors the plant in its most complete, elemental form.</p>
+        <div class="wellness-subsection">
+          <h4>Included Ritual</h4>
+          <ul class="wellness-list">
+            <li>Oshá Tea — a warm herbal ritual for pause, reflection, and a quiet reset in the middle of the day.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card wellness-card">
+        <h3>Ground Oshá Root</h3>
+        <p>Finely prepared for kitchen rituals, infusions, and a more tactile relationship with the root.</p>
+        <div class="wellness-subsection">
+          <h4>Ways to Use Ground Oshá Root</h4>
+          <div class="wellness-recipe-grid">
+            <article class="wellness-recipe-card">
+              <h5>Chamomile / Peppermint</h5>
+              <p>A calm, bright blend for evening tea or a fragrant bath soak that settles the nervous system.</p>
+            </article>
+            <article class="wellness-recipe-card">
+              <h5>Clove / Vanilla</h5>
+              <p>Warm and grounding for a kitchen ritual, simmer pot, or cozy tea moment at the end of the day.</p>
+            </article>
+            <article class="wellness-recipe-card">
+              <h5>Matcha / Hibiscus</h5>
+              <p>A bright, energizing blend that brings color, clarity, and an elevated morning ritual.</p>
+            </article>
+            <article class="wellness-recipe-card">
+              <h5>Oshá-Infused Honey</h5>
+              <p>A sweet botanical pantry staple for tea, toast, and a gentle daily ritual of comfort.</p>
+            </article>
+          </div>
+        </div>
+      </article>
+      <article class="card wellness-card">
+        <h3>Oshá Tincture</h3>
+        <p>Crafted for intentional daily use, bringing a concentrated sense of place into everyday wellness.</p>
+      </article>
+    </div>
+  </section>
 
-  <p>
-    As warm water and steam activate the oshá botanicals, each scrub transforms into a rich conditioning polish — a moment of breath, connection, and mountain-born renewal.
-  </p>
-</section>
+  <section class="story-section" id="story">
+    <div class="section-intro">
+      <h2>Story + Trust</h2>
+      <p>Every ritual is shaped by founder-led learning, harvest care, and a commitment to stewardship that people can feel.</p>
+    </div>
+
+    <div class="story-shell">
+      <article class="story-spotlight">
+        <p class="story-kicker">Founder • Harvest • Stewardship</p>
+        <h3>From mountain observation to ritual practice.</h3>
+        <p>Bearrootology Botanicals began as a personal devotion to oshá, cultivated through years of walking the high country, studying the plant, and learning how to honor it without taking more than the land can give.</p>
+        <p>Every formula carries that quiet discipline: slow gathering, intentional preparation, and a deep respect for the relationship between people, plants, and place.</p>
+      </article>
+
+      <div>
+        <article class="story-card">
+          <p class="meta">Founder</p>
+          <h3>Crafted from lived experience</h3>
+          <p>The brand is rooted in a founder’s long relationship with the Rockies, where ritual began as listening before creating.</p>
+        </article>
+        <article class="story-card">
+          <p class="meta">Harvest</p>
+          <h3>Gathered with restraint</h3>
+          <p>Each harvest is approached with patience and humility, guided by what the land can generously offer and what future seasons will still need.</p>
+        </article>
+        <article class="story-card">
+          <p class="meta">Stewardship</p>
+          <h3>Built to endure</h3>
+          <p>The work is grounded in care for the plant, the forest, and the people who encounter these rituals in daily life.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="story-lower">
+      <article class="story-card story-quote">
+        <p class="meta">Customer Review</p>
+        <blockquote>“Grounding, luminous, and deeply intentional — a ritual that feels both personal and timeless.”</blockquote>
+        <p class="quote-attribution">— Placeholder review quote</p>
+      </article>
+      <article class="story-card">
+        <p class="meta">Brand Promises</p>
+        <ul class="promise-list">
+          <li>Small-batch botanical craftsmanship</li>
+          <li>Thoughtful sourcing and harvest respect</li>
+          <li>Rituals that feel restorative, not performative</li>
+          <li>Stories grounded in place, patience, and care</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="guidance-section" id="guidance">
+    <div class="section-intro">
+      <h2>Guidance, Voice + Future</h2>
+      <p>From guided rituals to journal notes and seasonal recipes, this is a place for learning, reflection, and staying close to the story.</p>
+    </div>
+
+    <div class="guide-grid">
+      <article class="card" id="guidance-start">
+        <h3>Guided Rituals</h3>
+        <p>Step-by-step guidance for exfoliation, bathing, and grounding practices that invite slower living.</p>
+      </article>
+      <article class="card">
+        <h3>Recipes</h3>
+        <p>Seasonal blends and botanical pairings inspired by the rhythm of mountain life and ritual making.</p>
+      </article>
+      <article class="card">
+        <h3>Journal</h3>
+        <p>Notes on harvest, stewardship, and the evolving voice behind each product and practice.</p>
+      </article>
+      <article class="card">
+        <h3>FAQ</h3>
+        <p>Answers for newcomers and long-time ritualists alike who want to learn more about oshá and use.</p>
+      </article>
+    </div>
+
+    <section class="cream" id="faq" style="max-width: none; padding: 0; margin-top: 32px; background: transparent;">
+      <div class="section-intro">
+        <h2>Ritual Recipes & FAQ</h2>
+        <p>Explore four oshá-inspired blends for tea, tonics, and everyday ritual, then browse the most common questions.</p>
+      </div>
+
+      <div class="wellness-note">
+        Recipe ideas now appear directly beneath the Ground Oshá Root ritual section above, creating a more cohesive wellness journey from preparation to use.
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Products & Use</summary>
+          <p>Our ritual products are designed to be used as part of a flowing daily practice, from exfoliation to bath and tea moments.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Ingredients & Safety</summary>
+          <p>We focus on plant-forward ingredients and provide clear guidance for those who want to use each blend with care.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Orders & Shipping</summary>
+          <p>Orders are packed with intention and shipped with care, including free shipping on qualifying orders over $100.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Harvest & Stewardship</summary>
+          <p>Every harvest is guided by patience, respect, and a long-term commitment to protecting the land and the plant.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="newsletter">
+      <h3>Join the newsletter</h3>
+      <p>Receive seasonal ritual updates, stories from the field, and first access to new releases.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Email address" />
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+  </section>
+</main>
 
 <footer>
   <p>Bearrootology Botanicals</p>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#skin-rituals">Skin Rituals</a>
+    <a href="index.html#wellness">Wellness Rituals</a>
+    <a href="index.html#guidance">Guided Rituals</a>
+    <a href="index.html#guidance">Journal</a>
+    <a href="about.html">Our Story</a>
+    <a href="#">Coming Soon</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="mailto:hello@bearrootologybotanicals.com">Contact</a>
+    <a href="index.html#skin-rituals">Shop</a>
+  </div>
   <p>© 2026 All rights reserved</p>
 </footer>
 
