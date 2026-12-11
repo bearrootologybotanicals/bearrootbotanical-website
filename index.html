@@ -315,10 +315,50 @@
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     }
 
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 24px 0 20px;
+    }
+
+    .tab-button {
+      border: 1px solid rgba(27,42,31,0.18);
+      background: rgba(255,255,255,0.9);
+      color: var(--forest);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .tab-button:hover,
+    .tab-button:focus-visible {
+      transform: translateY(-1px);
+    }
+
+    .tab-button.active {
+      background: var(--forest);
+      color: white;
+      border-color: var(--forest);
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .tab-panels {
+      display: grid;
+      gap: 20px;
+    }
+
     .wellness-grid {
       display: grid;
       gap: 24px;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     }
 
     .wellness-card {
@@ -413,7 +453,7 @@
       color: var(--sage);
     }
 
-    .ritual-categories {
+    .ritual-panels {
       display: grid;
       gap: 20px;
       margin-top: 24px;
@@ -567,6 +607,34 @@
     .ritual-product-card.featured .product-action.secondary {
       color: white;
       border-color: rgba(255,255,255,0.32);
+    }
+
+    .coming-soon-accordion {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(27,42,31,0.1);
+      border-radius: 20px;
+      padding: 0 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+    }
+
+    .coming-soon-accordion summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 16px 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--forest);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .coming-soon-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .coming-soon-accordion .ritual-product-grid {
+      margin: 0 0 16px;
     }
 
     blockquote {
@@ -769,140 +837,117 @@
       <p>Choose your ritual path and step into a more intentional experience of skin, scent, and softness.</p>
     </div>
 
-    <div class="ritual-categories">
-      <div class="ritual-category">
-        <h3>Face</h3>
-        <div class="ritual-product-grid">
-          <article class="ritual-product-card featured">
-            <p class="product-label">Featured First</p>
-            <h4>Illumisphere</h4>
-            <p>A luminous exfoliating ritual for the face, designed to reveal softness, clarity, and a brightening glow with every use.</p>
-            <div class="ritual-actions">
-              <a class="product-action" href="#">Shop</a>
-              <a class="product-action secondary" href="#">Ritual Guide</a>
+    <div class="tab-group" data-tab-group="skin-rituals">
+      <div class="tab-list" role="tablist" aria-label="Skin Rituals">
+        <button class="tab-button active" type="button" role="tab" aria-selected="true" aria-controls="skin-face-panel" id="skin-face-tab" data-tab-button="true">Face</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="skin-body-panel" id="skin-body-tab" data-tab-button="true">Body</button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="ritual-panels tab-panel" id="skin-face-panel" role="tabpanel" aria-labelledby="skin-face-tab">
+          <div class="ritual-category">
+            <h3>Face</h3>
+            <div class="ritual-product-grid">
+              <article class="ritual-product-card featured">
+                <p class="product-label">Featured First</p>
+                <h4>Illumisphere</h4>
+                <p>A luminous exfoliating ritual for the face, designed to reveal softness, clarity, and a brightening glow with every use.</p>
+                <div class="ritual-actions">
+                  <a class="product-action" href="#">Shop</a>
+                  <a class="product-action secondary" href="#">Ritual Guide</a>
+                </div>
+              </article>
+              <article class="ritual-product-card">
+                <p class="product-label">Face Micropolishes</p>
+                <details class="ritual-dropdown">
+                  <summary>Face Micropolishes</summary>
+                  <div class="dropdown-list">
+                    <div class="dropdown-item">
+                      <h5>Secret of the Forest Matcha</h5>
+                      <p>A tender polish with matcha and oshá for a fresh, forested finish that feels both polished and calm.</p>
+                    </div>
+                    <div class="dropdown-item">
+                      <h5>Oshá's Rose</h5>
+                      <p>A soft rose-infused polish that balances glow and comfort, revealing skin with floral quietude.</p>
+                    </div>
+                    <div class="dropdown-item">
+                      <h5>Helichrysum Oshá Polish</h5>
+                      <p>A luminous, herbaceous polish that brings a velvety finish to the skin with a grounding botanical edge.</p>
+                    </div>
+                  </div>
+                </details>
+              </article>
             </div>
+          </div>
+        </div>
+
+        <div class="ritual-panels tab-panel" id="skin-body-panel" role="tabpanel" aria-labelledby="skin-body-tab" hidden>
+          <div class="ritual-category">
+            <h3>Body</h3>
+            <div class="ritual-product-grid">
+              <article class="ritual-product-card">
+                <p class="product-label">Body Polishes &amp; Scrubs</p>
+                <h4>Oshá's Breath</h4>
+                <p>A hybrid sugar and salt scrub with eucalyptus and oshá that awakens the senses while polishing the skin.</p>
+                <div class="ritual-actions">
+                  <a class="product-action" href="#">Shop</a>
+                  <a class="product-action secondary" href="#">Ritual Guide</a>
+                </div>
+              </article>
+              <article class="ritual-product-card">
+                <p class="product-label">Body Polishes &amp; Scrubs</p>
+                <h4>Oshá Secret Body Hybrid Polish</h4>
+                <p>Crafted with peppermint, tea tree, matcha and oshá for a cooling, invigorating body ritual.</p>
+                <div class="ritual-actions">
+                  <a class="product-action" href="#">Shop</a>
+                  <a class="product-action secondary" href="#">Ritual Guide</a>
+                </div>
+              </article>
+              <article class="ritual-product-card">
+                <p class="product-label">Body Polishes &amp; Scrubs</p>
+                <h4>Oshá's Rose</h4>
+                <p>A rose-kissed polish that softens the body ritual with warmth, fragrance, and a silky finish.</p>
+                <div class="ritual-actions">
+                  <a class="product-action" href="#">Shop</a>
+                  <a class="product-action secondary" href="#">Ritual Guide</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <details class="coming-soon-accordion">
+        <summary>Coming Soon</summary>
+        <div class="ritual-product-grid">
+          <article class="ritual-product-card">
+            <p class="product-label">Facial Mists</p>
+            <h4>Balancing Facial Mist</h4>
+            <p>A cooling botanical mist for midday reset and polished skin comfort.</p>
           </article>
           <article class="ritual-product-card">
             <p class="product-label">Facial Mists</p>
-            <details class="ritual-dropdown">
-              <summary>Facial Mists</summary>
-              <div class="dropdown-list">
-                <div class="dropdown-item">
-                  <h5>Balancing Facial Mist</h5>
-                  <p>A cooling botanical mist for midday reset and polished skin comfort.</p>
-                </div>
-                <div class="dropdown-item">
-                  <h5>Clarifying Facial Mist</h5>
-                  <p>A freshening mist created to sharpen the senses and support a radiant complexion.</p>
-                </div>
-                <div class="dropdown-item">
-                  <h5>Rejuvenating Facial Mist</h5>
-                  <p>A restorative mist for waking the spirit and softening the skin with gentle botanicals.</p>
-                </div>
-              </div>
-            </details>
+            <h4>Clarifying Facial Mist</h4>
+            <p>A freshening mist created to sharpen the senses and support a radiant complexion.</p>
           </article>
           <article class="ritual-product-card">
-            <p class="product-label">Face Micropolishes</p>
-            <details class="ritual-dropdown">
-              <summary>Face Micropolishes</summary>
-              <div class="dropdown-list">
-                <div class="dropdown-item">
-                  <h5>Secret of the Forest Matcha</h5>
-                  <p>A tender polish with matcha and oshá for a fresh, forested finish that feels both polished and calm.</p>
-                </div>
-                <div class="dropdown-item">
-                  <h5>Oshá's Rose</h5>
-                  <p>A soft rose-infused polish that balances glow and comfort, revealing skin with floral quietude.</p>
-                </div>
-                <div class="dropdown-item">
-                  <h5>Helichrysum Oshá Polish</h5>
-                  <p>A luminous, herbaceous polish that brings a velvety finish to the skin with a grounding botanical edge.</p>
-                </div>
-              </div>
-            </details>
+            <p class="product-label">Facial Mists</p>
+            <h4>Rejuvenating Facial Mist</h4>
+            <p>A restorative mist for waking the spirit and softening the skin with gentle botanicals.</p>
           </article>
-        </div>
-      </div>
-
-      <div class="ritual-category">
-        <h3>Body</h3>
-        <div class="ritual-product-grid">
-          <article class="ritual-product-card">
-            <p class="product-label">Body Polishes & Scrubs</p>
-            <h4>Oshá's Breath</h4>
-            <p>A hybrid sugar and salt scrub with eucalyptus and oshá that awakens the senses while polishing the skin.</p>
-            <div class="ritual-actions">
-              <a class="product-action" href="#">Shop</a>
-              <a class="product-action secondary" href="#">Ritual Guide</a>
-            </div>
-          </article>
-          <article class="ritual-product-card">
-            <p class="product-label">Body Polishes & Scrubs</p>
-            <h4>Oshá Secret Body Hybrid Polish</h4>
-            <p>Crafted with peppermint, tea tree, matcha and oshá for a cooling, invigorating body ritual.</p>
-            <div class="ritual-actions">
-              <a class="product-action" href="#">Shop</a>
-              <a class="product-action secondary" href="#">Ritual Guide</a>
-            </div>
-          </article>
-          <article class="ritual-product-card">
-            <p class="product-label">Body Polishes & Scrubs</p>
-            <h4>Oshá's Rose</h4>
-            <p>A rose-kissed polish that softens the body ritual with warmth, fragrance, and a silky finish.</p>
-            <div class="ritual-actions">
-              <a class="product-action" href="#">Shop</a>
-              <a class="product-action secondary" href="#">Ritual Guide</a>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="ritual-category">
-        <h3>Bath</h3>
-        <div class="ritual-product-grid">
-          <article class="ritual-product-card">
-            <p class="product-label">Bath Tea</p>
-            <h4>Bearroot Breath Bath Tea</h4>
-            <p>A botanical bath tea that turns the soak into a meditative, fragrant pause with mountain-rooted calm.</p>
-            <div class="ritual-actions">
-              <a class="product-action" href="#">Shop</a>
-              <a class="product-action secondary" href="#">Ritual Guide</a>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="ritual-category">
-        <h3>Ritual Tools</h3>
-        <div class="ritual-product-grid">
-          <article class="ritual-product-card">
-            <p class="product-label">Extraction System</p>
-            <h4>Oshá Extract-Infused Polishing Cloths</h4>
-            <p>A botanical exfoliation cloth designed for natural blackhead and sebum extraction, bringing a more tactile ritual to skincare.</p>
-            <div class="ritual-actions">
-              <a class="product-action" href="#">Shop</a>
-              <a class="product-action secondary" href="#">Ritual Guide</a>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="ritual-category">
-        <h3>Coming Soon</h3>
-        <div class="ritual-product-grid">
           <article class="ritual-product-card">
             <p class="product-label">Resurfacing Mask</p>
-            <h4>Oshá Manuka & Matcha Mask</h4>
+            <h4>Oshá Manuka &amp; Matcha Mask</h4>
             <p>A richly textural resurfacing mask crafted to bring a more sculpted, luminous finish to the skin.</p>
           </article>
           <article class="ritual-product-card">
-            <p class="product-label">Tactile Face & Body Paste</p>
+            <p class="product-label">Tactile Face &amp; Body Paste</p>
             <h4>Oshá Face Nature's Exfoliation Paste</h4>
             <p>A tactile face and body paste designed for natural polishing, comfort, and ritual depth.</p>
           </article>
         </div>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -912,46 +957,78 @@
       <p>Beyond skin, oshá extends into grounded wellness practices rooted in reverence and everyday care.</p>
     </div>
 
-    <div class="wellness-grid">
-      <article class="card wellness-card">
-        <h3>Whole Oshá Root</h3>
-        <p>A full-root experience that honors the plant in its most complete, elemental form.</p>
-        <div class="wellness-subsection">
-          <h4>Included Ritual</h4>
-          <ul class="wellness-list">
-            <li>Oshá Tea — a warm herbal ritual for pause, reflection, and a quiet reset in the middle of the day.</li>
-          </ul>
+    <div class="tab-group" data-tab-group="wellness-rituals">
+      <div class="tab-list" role="tablist" aria-label="Wellness Rituals">
+        <button class="tab-button active" type="button" role="tab" aria-selected="true" aria-controls="wellness-whole-panel" id="wellness-whole-tab" data-tab-button="true">Whole Oshá Root</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="wellness-ground-panel" id="wellness-ground-tab" data-tab-button="true">Ground Oshá Root</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="wellness-tincture-panel" id="wellness-tincture-tab" data-tab-button="true">Oshá Tincture</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="wellness-tools-panel" id="wellness-tools-tab" data-tab-button="true">Bath &amp; Ritual Tools</button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="wellness-grid tab-panel" id="wellness-whole-panel" role="tabpanel" aria-labelledby="wellness-whole-tab">
+          <article class="card wellness-card">
+            <h3>Whole Oshá Root</h3>
+            <p>A full-root experience that honors the plant in its most complete, elemental form.</p>
+            <div class="wellness-subsection">
+              <h4>Included Ritual</h4>
+              <ul class="wellness-list">
+                <li>Oshá Tea — a warm herbal ritual for pause, reflection, and a quiet reset in the middle of the day.</li>
+              </ul>
+            </div>
+          </article>
         </div>
-      </article>
-      <article class="card wellness-card">
-        <h3>Ground Oshá Root</h3>
-        <p>Finely prepared for kitchen rituals, infusions, and a more tactile relationship with the root.</p>
-        <div class="wellness-subsection">
-          <h4>Ways to Use Ground Oshá Root</h4>
-          <div class="wellness-recipe-grid">
-            <article class="wellness-recipe-card">
-              <h5>Chamomile / Peppermint</h5>
-              <p>A calm, bright blend for evening tea or a fragrant bath soak that settles the nervous system.</p>
-            </article>
-            <article class="wellness-recipe-card">
-              <h5>Clove / Vanilla</h5>
-              <p>Warm and grounding for a kitchen ritual, simmer pot, or cozy tea moment at the end of the day.</p>
-            </article>
-            <article class="wellness-recipe-card">
-              <h5>Matcha / Hibiscus</h5>
-              <p>A bright, energizing blend that brings color, clarity, and an elevated morning ritual.</p>
-            </article>
-            <article class="wellness-recipe-card">
-              <h5>Oshá-Infused Honey</h5>
-              <p>A sweet botanical pantry staple for tea, toast, and a gentle daily ritual of comfort.</p>
-            </article>
-          </div>
+
+        <div class="wellness-grid tab-panel" id="wellness-ground-panel" role="tabpanel" aria-labelledby="wellness-ground-tab" hidden>
+          <article class="card wellness-card">
+            <h3>Ground Oshá Root</h3>
+            <p>Finely prepared for kitchen rituals, infusions, and a more tactile relationship with the root.</p>
+            <div class="wellness-subsection">
+              <h4>Ways to Use Ground Oshá Root</h4>
+              <div class="wellness-recipe-grid">
+                <article class="wellness-recipe-card">
+                  <h5>Chamomile / Peppermint</h5>
+                  <p>A calm, bright blend for evening tea or a fragrant bath soak that settles the nervous system.</p>
+                </article>
+                <article class="wellness-recipe-card">
+                  <h5>Clove / Vanilla</h5>
+                  <p>Warm and grounding for a kitchen ritual, simmer pot, or cozy tea moment at the end of the day.</p>
+                </article>
+                <article class="wellness-recipe-card">
+                  <h5>Matcha / Hibiscus</h5>
+                  <p>A bright, energizing blend that brings color, clarity, and an elevated morning ritual.</p>
+                </article>
+                <article class="wellness-recipe-card">
+                  <h5>Oshá-Infused Honey</h5>
+                  <p>A sweet botanical pantry staple for tea, toast, and a gentle daily ritual of comfort.</p>
+                </article>
+              </div>
+            </div>
+          </article>
         </div>
-      </article>
-      <article class="card wellness-card">
-        <h3>Oshá Tincture</h3>
-        <p>Crafted for intentional daily use, bringing a concentrated sense of place into everyday wellness.</p>
-      </article>
+
+        <div class="wellness-grid tab-panel" id="wellness-tincture-panel" role="tabpanel" aria-labelledby="wellness-tincture-tab" hidden>
+          <article class="card wellness-card">
+            <h3>Oshá Tincture</h3>
+            <p>Crafted for intentional daily use, bringing a concentrated sense of place into everyday wellness.</p>
+          </article>
+        </div>
+
+        <div class="wellness-grid tab-panel" id="wellness-tools-panel" role="tabpanel" aria-labelledby="wellness-tools-tab" hidden>
+          <article class="card wellness-card">
+            <h3>Bath &amp; Ritual Tools</h3>
+            <p>An expandable home for bath teas, ritual accessories, and future tools that support a fuller everyday practice.</p>
+            <div class="wellness-subsection">
+              <h4>Present &amp; Future Ritual Accessories</h4>
+              <ul class="wellness-list">
+                <li>Bearroot Breath Bath Tea — a fragrant soak for pause and restoration.</li>
+                <li>Polishing cloths and extraction accessories — tactile tools for a more intimate ritual experience.</li>
+                <li>Space for future bath and ritual additions as the collection grows.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1089,5 +1166,29 @@
   <p>© 2026 All rights reserved</p>
 </footer>
 
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-tab-group]').forEach((group) => {
+      const buttons = Array.from(group.querySelectorAll('[data-tab-button]'));
+      const panels = Array.from(group.querySelectorAll('.tab-panel'));
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const targetId = button.getAttribute('aria-controls');
+
+          buttons.forEach((item) => {
+            const isActive = item === button;
+            item.classList.toggle('active', isActive);
+            item.setAttribute('aria-selected', String(isActive));
+          });
+
+          panels.forEach((panel) => {
+            panel.hidden = panel.id !== targetId;
+          });
+        });
+      });
+    });
+  });
+</script>
 </body>
 </html>
